@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register students and manage academic results.">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="Student Management System home">
+                <span class="brand-mark" aria-hidden="true">SMS</span>
+                <span>Student Management System</span>
+            </a>
+            <span class="nav-caption">College dashboard</span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">ACADEMIC OVERVIEW</p>
+                <h1 id="page-title">Student Management System</h1>
+                <p class="intro">Register students, manage their details and track academic results.</p>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Student statistics">
+            <article class="summary-card" style="--card-accent: #2864d7">
+                <p>Total Students</p>
+                <strong id="total-students">0</strong>
+                <span>Registered students</span>
+            </article>
+            <article class="summary-card" style="--card-accent: #7c3aed">
+                <p>Average Marks</p>
+                <strong id="average-marks">0.0</strong>
+                <span class="meter" aria-hidden="true"><span id="average-meter-fill"></span></span>
+            </article>
+            <article class="summary-card" style="--card-accent: #16834a">
+                <p>Passed Students</p>
+                <strong id="passed-students">0</strong>
+                <span>Marks of 40 or above</span>
+            </article>
+            <article class="summary-card" style="--card-accent: #d14343">
+                <p>Failed Students</p>
+                <strong id="failed-students">0</strong>
+                <span>Marks below 40</span>
+            </article>
+        </section>
+
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+        <section class="panel" aria-labelledby="form-title">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h2 id="form-title">Student registration</h2>
+                    <p>Add a student or edit an existing record.</p>
+                </div>
+            </div>
+
+            <form id="student-form" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="student-name">Student name</label>
+                        <input id="student-name" name="studentName" type="text" maxlength="80" autocomplete="name" required aria-describedby="student-name-error">
+                        <small class="field-error" id="student-name-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="enrollment-number">Enrollment number</label>
+                        <input id="enrollment-number" name="enrollmentNumber" type="text" maxlength="30" required aria-describedby="enrollment-error">
+                        <small class="field-error" id="enrollment-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="email-address">Email address</label>
+                        <input id="email-address" name="email" type="email" maxlength="100" autocomplete="email" required aria-describedby="email-error">
+                        <small class="field-error" id="email-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="branch">Branch</label>
+                        <select id="branch" name="branch" required aria-describedby="branch-error">
+                            <option value="">Select branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AI &amp; DS">AI &amp; DS</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                        </select>
+                        <small class="field-error" id="branch-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester" required aria-describedby="semester-error">
+                            <option value="">Select semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                        <small class="field-error" id="semester-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="marks">Marks</label>
+                        <input id="marks" name="marks" type="number" min="0" max="100" step="any" inputmode="numeric" placeholder="0-100" required aria-describedby="marks-error">
+                        <small class="field-error" id="marks-error"></small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="submit-button" class="button button-primary" type="submit">Add Student</button>
+                    <button id="cancel-edit-button" class="button button-light" type="button" hidden>Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel records-panel" aria-labelledby="records-title">
+            <div class="records-heading">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2 id="records-title">Student records</h2>
+                        <p>Search by student name or enrollment number and filter by branch.</p>
+                    </div>
+                </div>
+                <div class="filters">
+                    <label class="search-field">
+                        <span class="visually-hidden">Search students</span>
+                        <input id="student-search" type="search" placeholder="Search name or enrollment">
+                    </label>
+                    <label class="filter-field">
+                        <span class="visually-hidden">Filter by branch</span>
+                        <select id="branch-filter">
+                            <option value="">All branches</option>
+                            <option value="CSE">CSE</option>
+                            <option value="AI &amp; DS">AI &amp; DS</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <p class="table-summary">Showing <span id="showing-count">0</span> students</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Enrollment Number</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Branch</th>
+                            <th scope="col">Semester</th>
+                            <th scope="col">Marks</th>
+                            <th scope="col">Grade</th>
+                            <th scope="col">Result</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body"></tbody>
+                </table>
+                <p id="empty-message" class="empty-message">No students found.</p>
+            </div>
+        </section>
+
+        <footer class="footer">Student Management System</footer>
+    </main>
+</body>
+</html>
