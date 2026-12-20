@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage student profiles, marks and grades.">
+    <title>Student Profile &amp; Marks Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="Student Records home">
+                <span class="brand-mark" aria-hidden="true">SP</span>
+                <span>Student Records</span>
+            </a>
+            <span class="nav-caption">Profile &amp; Marks Management</span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">STUDENT DASHBOARD</p>
+                <h1 id="page-title">Student Profile &amp; Marks</h1>
+                <p class="intro">Add students, record subject marks and keep your class records organized.</p>
+            </div>
+            <div class="count-card" aria-live="polite">
+                <strong id="record-count">0</strong>
+                <span>students saved</span>
+            </div>
+        </section>
+
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+        <form id="student-form" novalidate>
+            <section class="panel" aria-labelledby="details-title">
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2 id="details-title">Student information</h2>
+                        <p>Enter the student's basic details.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="first-name">First name</label>
+                        <input id="first-name" name="firstName" type="text" maxlength="50" autocomplete="given-name" required>
+                    </div>
+                    <div class="field">
+                        <label for="last-name">Last name</label>
+                        <input id="last-name" name="lastName" type="text" maxlength="50" autocomplete="family-name" required>
+                    </div>
+                    <div class="field">
+                        <label for="roll-number">Roll number</label>
+                        <input id="roll-number" name="rollNumber" type="text" maxlength="30" required>
+                    </div>
+                    <div class="field">
+                        <label for="age">Age</label>
+                        <input id="age" name="age" type="number" min="1" max="120" step="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="department">Department</label>
+                        <input id="department" name="department" type="text" maxlength="60" placeholder="e.g. Computer Science" required>
+                    </div>
+                    <div class="field">
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">Select semester</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="marks-title">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2 id="marks-title">Subject marks</h2>
+                        <p>Enter a whole-number mark from 0 to 100 for each subject.</p>
+                    </div>
+                </div>
+                <div class="form-grid marks-grid">
+                    <div class="field">
+                        <label for="subject-1">Subject 1</label>
+                        <input id="subject-1" name="subject1" type="number" min="0" max="100" step="1" placeholder="0-100" required>
+                    </div>
+                    <div class="field">
+                        <label for="subject-2">Subject 2</label>
+                        <input id="subject-2" name="subject2" type="number" min="0" max="100" step="1" placeholder="0-100" required>
+                    </div>
+                    <div class="field">
+                        <label for="subject-3">Subject 3</label>
+                        <input id="subject-3" name="subject3" type="number" min="0" max="100" step="1" placeholder="0-100" required>
+                    </div>
+                    <div class="field">
+                        <label for="subject-4">Subject 4</label>
+                        <input id="subject-4" name="subject4" type="number" min="0" max="100" step="1" placeholder="0-100" required>
+                    </div>
+                    <div class="field">
+                        <label for="subject-5">Subject 5</label>
+                        <input id="subject-5" name="subject5" type="number" min="0" max="100" step="1" placeholder="0-100" required>
+                    </div>
+                </div>
+                <button class="button button-primary submit-button" type="submit">Add student record</button>
+            </section>
+        </form>
+
+        <section class="panel records-panel" aria-labelledby="records-title">
+            <div class="records-heading">
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2 id="records-title">Student records</h2>
+                        <p>Search by roll number or browse all saved students.</p>
+                    </div>
+                </div>
+                <form id="search-form" class="search-form" role="search">
+                    <label class="visually-hidden" for="search-roll-number">Search by roll number</label>
+                    <input id="search-roll-number" type="search" placeholder="Enter roll number">
+                    <button class="button button-primary" type="submit">Search</button>
+                    <button class="button button-light" id="show-all-button" type="button">Show all</button>
+                </form>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Roll number</th>
+                            <th scope="col">Age</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Semester</th>
+                            <th scope="col">Subject marks</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Percentage</th>
+                            <th scope="col">Grade</th>
+                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body"></tbody>
+                </table>
+                <p id="empty-message" class="empty-message">No records yet. Add a student using the form above.</p>
+            </div>
+        </section>
+        <footer class="footer">Student Profile &amp; Marks Management System</footer>
+    </main>
+</body>
+</html>
