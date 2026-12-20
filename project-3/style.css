@@ -1,0 +1,152 @@
+*
+{
+    box-sizing: border-box;
+}
+
+body 
+{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f7fd;
+    color: #1e293b;
+    margin: 0;
+    padding: 30px;
+}
+
+.container
+{
+    max-width: 1100px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgb(30 64 175 / 12%);
+}
+
+h1,
+h2,
+h3
+{
+    color: #173b70;
+}
+
+.dashboard
+{
+    display: grid;
+    grid-template-columns: repeat(3 ,1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card
+{
+    background: #e8f0ff;
+    color: #173b70;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #d5e3fb;
+}
+
+.panel
+{
+    margin: 20px 0;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e0e8f3;
+}
+
+form
+{
+    display: grid;
+    gap: 10px;
+}
+
+input,
+button
+{
+    padding: 9px;
+    font: inherit;
+}
+
+input
+{
+    border: 1px solid #cbd7e8;
+    border-radius: 5px;
+}
+
+button
+{
+    width: fit-content;
+    cursor: pointer;
+    border: 0;
+    border-radius: 5px;
+    background: #2864d7;
+    color: #ffffff;
+}
+
+button:hover
+{
+    background: #1d4fae;
+}
+
+#cancelbtn
+{
+    background: #64748b;
+}
+
+table
+{
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th,
+td
+{
+    padding: 10px;
+    border-bottom: 1px solid #dbe4f0;
+    text-align: left;
+}
+
+th
+{
+    background: #edf3fc;
+    color: #173b70;
+}
+
+.pass
+{
+    color: #16834a;
+    font-weight: bold;
+}
+
+.fail
+{
+    color: #c13d3d;
+    font-weight: bold;
+}
+
+#noStudents
+{
+    text-align: center;
+}
+
+@media (max-width: 600px)
+{
+    body
+    {
+        padding: 15px;
+    }
+
+    .dashboard
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrap
+    {
+        overflow-x: auto;
+    }
+}

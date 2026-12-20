@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Student Management System</h1>
+
+        <section class="dashboard" aria-label="Student statistics">
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="totalstudents">0</h2>
+            </div>
+            <div class="card">
+                <h3>Average Marks</h3>
+                <h2 id="averageMarks">0</h2>
+            </div>
+            <div class="card">
+                <h3>Passed Students</h3>
+                <h2 id="passedStudents">0</h2>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="form-title">
+            <h2 id="form-title">Student Details</h2>
+            <form id="studentForm" novalidate>
+                <input id="studentId" type="hidden">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required>
+                <label for="marks">Marks</label>
+                <input id="marks" name="marks" type="number" min="0" max="100" step="1" required>
+                <button id="submitbtn" type="submit">Add Student</button>
+                <button id="cancelbtn" type="button" hidden>Cancel Edit</button>
+            </form>
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="students-title">
+            <h2 id="students-title">Students</h2>
+            <label for="search">Search by name or email</label>
+            <input id="search" type="search" placeholder="Search students">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Marks</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studenttable"></tbody>
+                </table>
+                <p id="noStudents">No students found.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
